@@ -6,7 +6,7 @@ from abc import ABCMeta, abstractmethod
 from collections.abc import Callable, Iterator, MutableMapping, MutableSequence, MutableSet, Iterable, Mapping, Sequence
 from typing import Generic, NoReturn, Optional, TypeVar, final, overload
 from enum import Enum, EnumMeta
-from amaranth_types import ValueLike, FlatValueLike, ShapeLike, FlatShapeLike, StatementLike
+from amaranth_types import ConstLike, ValueLike, FlatValueLike, ShapeLike, FlatShapeLike, StatementLike
 from amaranth_types.types import IOValueLike, SrcLoc, SwitchKey
 from amaranth.lib.enum import EnumView, FlagView, _T_Enum, _T_Flag
 
@@ -1275,7 +1275,7 @@ class Signal(Value, DUID, metaclass=_SignalMeta):
         shape: Optional[ShapeLike] = ...,
         *,
         name: Optional[str] = ...,
-        init: int | Enum = ...,
+        init: ConstLike = ...,
         reset_less: bool = ...,
         attrs: dict = ...,
         decoder: type[Enum] | Callable[[int], str] = ...,

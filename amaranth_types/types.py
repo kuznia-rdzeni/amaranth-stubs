@@ -21,6 +21,7 @@ from amaranth import *
 from amaranth.lib.wiring import Flow, Member
 from typing import Sequence
 from amaranth.hdl import IOValue, ShapeCastable, ValueCastable
+from amaranth.hdl._ast import Concat, Slice
 from amaranth.lib.data import Layout
 from amaranth.sim._pycoro import Command
 from .monkey import *
@@ -34,6 +35,7 @@ __all__ = [
     "FragmentLike",
     "ValueLike",
     "FlatValueLike",
+    "ConstLike",
     "ShapeLike",
     "FlatShapeLike",
     "StatementLike",
@@ -58,6 +60,7 @@ P = ParamSpec("P")
 FragmentLike: TypeAlias = Fragment | Elaboratable
 FlatValueLike: TypeAlias = Value | int | Enum
 ValueLike: TypeAlias = FlatValueLike | ValueCastable
+ConstLike: TypeAlias = Const | Concat | Slice | int | Enum | ValueCastable
 IOValueLike: TypeAlias = IOValue | Value
 FlatShapeLike: TypeAlias = Shape | int | range | type[Enum]
 ShapeLike: TypeAlias = FlatShapeLike | ShapeCastable
