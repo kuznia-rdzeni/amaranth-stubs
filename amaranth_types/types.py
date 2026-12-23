@@ -14,14 +14,15 @@ from typing import (
     TYPE_CHECKING,
     runtime_checkable,
 )
-from collections.abc import Coroutine, Generator, Iterable, Iterator
+from collections.abc import Coroutine, Generator, Iterable, Iterator, Mapping
 from contextlib import AbstractContextManager
 from enum import Enum
 from amaranth import *
 from amaranth.lib.wiring import Flow, Member
 from typing import Sequence
-from amaranth.hdl import IOValue, ShapeCastable, ValueCastable
+from amaranth.hdl import IOPort, IOValue, ShapeCastable, ValueCastable
 from amaranth.hdl._ast import Concat, Slice
+from amaranth.hdl._ir import PortDirection
 from amaranth.lib.data import Layout
 from amaranth.sim._pycoro import Command
 from .monkey import *
@@ -42,6 +43,8 @@ __all__ = [
     "LayoutLike",
     "SwitchKey",
     "SrcLoc",
+    "TopLevelPort",
+    "TopLevelPorts",
     "TestGenerator",
     "TestCoroutine",
     "_ModuleBuilderDomainsLike",
@@ -67,6 +70,11 @@ ShapeLike: TypeAlias = FlatShapeLike | ShapeCastable
 StatementLike: TypeAlias = Union["Statement", Iterable["StatementLike"]]
 SwitchKey: TypeAlias = str | ValueLike
 SrcLoc: TypeAlias = tuple[str, int]
+TopLevelPort: TypeAlias = Signal | ClockSignal | ResetSignal | IOPort
+TopLevelPorts: TypeAlias = (
+    Mapping[str, tuple[TopLevelPort, PortDirection | None]]
+    | Sequence[TopLevelPort | tuple[str | None, TopLevelPort, PortDirection | None]]
+)
 TestGenerator: TypeAlias = Generator[Union[Command, Value, "Statement", None], Any, T]
 TestCoroutine: TypeAlias = Coroutine[Any, Any, T]
 
