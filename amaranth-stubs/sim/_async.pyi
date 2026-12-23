@@ -444,6 +444,13 @@ class SimulatorContext:
         Equivalent to :meth:`edge(signal, 1) <edge>`.
         """
         ...
+    def negedge(self, signal: ValueLike) -> TriggerCombination:
+        """
+        Asynchronously wait until a signal is deasserted.
+
+        Equivalent to :meth:`edge(signal, 0) <edge>`.
+        """
+        ...
     @overload
     def tick(self, domain: str = ..., *, context: Optional[Elaboratable] = ...) -> TickTrigger: ...
     @overload

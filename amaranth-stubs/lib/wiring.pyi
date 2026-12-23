@@ -167,6 +167,22 @@ class Member:
         ...
 
     @property
+    def init(self) -> Any:
+        """Initial value of a port member.
+
+        Returns
+        -------
+        :ref:`const-castable object <lang-constcasting>`
+            The initial value that was provided when constructing this :class:`Member`.
+
+        Raises
+        ------
+        :exc:`AttributeError`
+            If :pc:`self` describes a signature member.
+        """
+        ...
+
+    @property
     def reset(self):  # -> None:
         """Reset value of a port member.
 
